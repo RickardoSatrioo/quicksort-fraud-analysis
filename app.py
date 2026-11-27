@@ -184,10 +184,12 @@ with tab_bench:
         st.dataframe(wide.reset_index(), hide_index=True)
 
         if {"Iteratif", "Rekursif"} <= set(wide.columns):
-            ratio = wide["Rasio Rek/It"].dropna()
+            # n kecil (< 100) diabaikan: waktunya terlalu singkat sehingga
+            # rasionya didominasi noise pengukuran
+            ratio = wide.loc[wide.index >= 100, "Rasio Rek/It"].dropna()
             if not ratio.empty:
-                st.info(f"Rata-rata waktu rekursif = **{ratio.mean():.2f}x** "
-                        "waktu iteratif pada percobaan ini.")
+                st.info(f"Median rasio waktu rekursif/iteratif (n ≥ 100) = "
+                        f"**{ratio.median():.2f}x** pada percobaan ini.")
 
         # --- grafik running time (fitur wajib #5)
         st.markdown("### Grafik running time")
