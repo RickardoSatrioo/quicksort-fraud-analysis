@@ -1,0 +1,14 @@
+# Lingkungan Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dataset asli dari Kaggle (150 MB, melebihi batas GitHub 100 MB)
+data/creditcard.csv
+*.zip
+
+# Rahasia & file sistem
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
